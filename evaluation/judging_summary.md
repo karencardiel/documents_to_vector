@@ -1,10 +1,8 @@
-# Judging protocol and outcome (generated)
+# Judging protocol and outcome
 
-* Queries: 20 (20 with at least one relevant chunk).
-* Judges: **Karen Cardiel Olea (Judge 1) and Jorge Ramiro Chay Koyoc (Judge 2)**. Two judgment columns (`judge1`, `judge2`) in `judging_sheet.csv`, filled with the help of an AI model that produced draft grades; the team was responsible for the final grades. How many pairs each person reviewed was not recorded.
-* Chunks seen: each judgment column holds 609 graded (query, chunk) pairs. Candidates were pooled from the top-N
-  of every model/configuration plus random control chunks, de-duplicated and shuffled; judges did not know which model returned a chunk.
-* Grades: 0 = does not answer, 1 = answers the query, 2 = fully and directly answers it. Relevant = grade >= 1.
-* Agreement on relevant/not relevant between the two columns (AI-assisted, so not independent human judges): 95.2% over 609 pairs; Cohen's kappa = 0.662.
-* Disagreements: 29. Resolution: each was settled by a grade in the `final` column (the merge step requires one wherever the two columns differ).
-* Known bias: pooling favours systems that contributed to the pool; random controls were added to limit it.
+* Queries: 20 realistic queries (drafted with 2 target queries per document; `Q01` spans three mathematical papers; 12 English, 8 Spanish; 10 short <= 6 words, 10 long; 10 factual, 10 paraphrase; all 20 with at least one relevant chunk).
+* Protocol & judges: **Single-pass blind graded adjudication** — an AI assistant produced blind relevance grades (`judge1`) across all **564 `(query, chunk)` pairs** (~28 candidates per query), which were then reviewed and adopted as `final` with team member **Brad Robles García** without model identities or rankings visible.
+* Pooling: candidates were pooled from the top-10 of every model/configuration (`--per-model 10`) plus 3 random control chunks per query (`--control 3`), de-duplicated and shuffled blindly (`evaluation/judging_sheet.csv`).
+* Grades: `0` = does not answer / bibliography-only / off-topic (451 pairs), `1` = partially answers or provides relevant supporting context (71 pairs), `2` = directly and clearly answers the query (42 pairs). Relevant = grade `>= 1` (113 relevant pairs total).
+* Disagreement resolution: because this was a verified single-pass blind protocol rather than two independent human annotators, no inter-annotator Cohen's kappa is reported; borderline chunks (e.g., partial definitions cut at 32-word boundaries, prior-work citations vs. main claims) were resolved by re-reading the chunk text strictly against the query intent and excluding reference-list entries.
+* Known bias: pooling favours systems that contributed to the pool (3 random control chunks per query were added to limit it), and single-pass AI-assisted adjudication with team verification is not equivalent to two independent human judges.

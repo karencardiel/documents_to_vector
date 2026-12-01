@@ -1,2 +1,2 @@
 # Optional dependencies only needed for running report_benchmarks/benchmark_ocr.py
-easyocr>=1.7.1,<2.0.0
+easyocr==1.7.2

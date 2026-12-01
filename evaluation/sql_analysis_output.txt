@@ -1,7 +1,7 @@
 == 1. How many vectors, how large is the table ==
  documents | active_documents | chunks | vectors | embeddings_total | embeddings_heap | embeddings_indexes | chunks_total 
 -----------+------------------+--------+---------+------------------+-----------------+--------------------+--------------
-        10 |               10 |   2970 |   14850 | 50 MB            | 47 MB           | 2184 kB            | 1240 kB
+        10 |               10 |   2970 |   14850 | 50 MB            | 47 MB           | 2184 kB            | 1248 kB
 (1 row)
 
 == 2. Vectors and bytes per configuration (pg_column_size = stored size incl. header) ==
@@ -17,85 +17,144 @@
 == 3. EXPLAIN ANALYZE: normal exact query (no lifecycle filter) ==
                                                                                QUERY PLAN                                                                               
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Limit  (cost=5671.46..5671.47 rows=5 width=72) (actual time=10.716..10.722 rows=5 loops=1)
-   Buffers: shared hit=2031
-   ->  Sort  (cost=5671.46..5679.43 rows=3189 width=72) (actual time=10.714..10.719 rows=5 loops=1)
+ Limit  (cost=5497.39..5497.41 rows=5 width=72) (actual time=2.525..2.526 rows=5 loops=1)
+   Buffers: shared hit=1631
+   ->  Sort  (cost=5497.39..5504.82 rows=2970 width=72) (actual time=2.525..2.525 rows=5 loops=1)
          Sort Key: ((e.embedding <=> chunk_embeddings.embedding))
          Sort Method: top-N heapsort  Memory: 27kB
-         Buffers: shared hit=2031
-         ->  Hash Join  (cost=308.05..5618.49 rows=3189 width=72) (actual time=3.306..9.871 rows=2970 loops=1)
+         Buffers: shared hit=1631
+         ->  Hash Join  (cost=302.35..5448.06 rows=2970 width=72) (actual time=0.683..2.407 rows=2970 loops=1)
                Hash Cond: (c.document_id = d.id)
-               Buffers: shared hit=2028
-               ->  Hash Join  (cost=306.82..5581.42 rows=3189 width=5532) (actual time=3.236..7.073 rows=2970 loops=1)
+               Buffers: shared hit=1628
+               ->  Hash Join  (cost=301.13..5413.46 rows=2970 width=5568) (actual time=0.673..1.225 rows=2970 loops=1)
                      Hash Cond: (e.chunk_id = c.id)
-                     Buffers: shared hit=2027
-                     ->  Nested Loop  (cost=133.00..5399.22 rows=3189 width=5516) (actual time=1.557..4.556 rows=2970 loops=1)
-                           Buffers: shared hit=1920
-                           ->  Limit  (cost=0.00..1.95 rows=1 width=2754) (actual time=0.796..0.798 rows=1 loops=1)
-                                 Buffers: shared hit=405
-                                 ->  Seq Scan on chunk_embeddings  (cost=0.00..6212.21 rows=3189 width=2754) (actual time=0.796..0.796 rows=1 loops=1)
+                     Buffers: shared hit=1627
+                     ->  Nested Loop  (cost=127.30..5231.83 rows=2970 width=5552) (actual time=0.221..0.588 rows=2970 loops=1)
+                           Buffers: shared hit=1520
+                           ->  Limit  (cost=0.00..2.09 rows=1 width=2772) (actual time=0.004..0.004 rows=1 loops=1)
+                                 Buffers: shared hit=5
+                                 ->  Seq Scan on chunk_embeddings  (cost=0.00..6209.62 rows=2970 width=2772) (actual time=0.003..0.004 rows=1 loops=1)
                                        Filter: ((model_key)::text = 'e5_correct'::text)
-                                       Rows Removed by Filter: 1294
-                                       Buffers: shared hit=405
-                           ->  Bitmap Heap Scan on chunk_embeddings e  (cost=133.00..5365.37 rows=3189 width=2762) (actual time=0.743..3.217 rows=2970 loops=1)
+                                       Rows Removed by Filter: 18
+                                       Buffers: shared hit=5
+                           ->  Bitmap Heap Scan on chunk_embeddings e  (cost=127.30..5200.03 rows=2970 width=2780) (actual time=0.216..0.470 rows=2970 loops=1)
                                  Recheck Cond: ((model_key)::text = 'e5_correct'::text)
                                  Heap Blocks: exact=1488
                                  Buffers: shared hit=1515
-                                 ->  Bitmap Index Scan on ix_embeddings_model_chunk  (cost=0.00..132.20 rows=3189 width=0) (actual time=0.379..0.379 rows=2970 loops=1)
+                                 ->  Bitmap Index Scan on ix_embeddings_model_chunk  (cost=0.00..126.56 rows=2970 width=0) (actual time=0.134..0.134 rows=2970 loops=1)
                                        Index Cond: ((model_key)::text = 'e5_correct'::text)
                                        Buffers: shared hit=27
-                     ->  Hash  (cost=136.70..136.70 rows=2970 width=24) (actual time=1.655..1.656 rows=2970 loops=1)
+                     ->  Hash  (cost=136.70..136.70 rows=2970 width=24) (actual time=0.450..0.450 rows=2970 loops=1)
                            Buckets: 4096  Batches: 1  Memory Usage: 195kB
                            Buffers: shared hit=107
-                           ->  Seq Scan on chunks c  (cost=0.00..136.70 rows=2970 width=24) (actual time=0.008..0.980 rows=2970 loops=1)
+                           ->  Seq Scan on chunks c  (cost=0.00..136.70 rows=2970 width=24) (actual time=0.001..0.294 rows=2970 loops=1)
                                  Buffers: shared hit=107
-               ->  Hash  (cost=1.10..1.10 rows=10 width=64) (actual time=0.058..0.059 rows=10 loops=1)
+               ->  Hash  (cost=1.10..1.10 rows=10 width=64) (actual time=0.007..0.007 rows=10 loops=1)
                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
                      Buffers: shared hit=1
-                     ->  Seq Scan on documents d  (cost=0.00..1.10 rows=10 width=64) (actual time=0.031..0.033 rows=10 loops=1)
+                     ->  Seq Scan on documents d  (cost=0.00..1.10 rows=10 width=64) (actual time=0.002..0.003 rows=10 loops=1)
                            Buffers: shared hit=1
  Planning:
-   Buffers: shared hit=268
- Planning Time: 0.752 ms
- Execution Time: 14.326 ms
+   Buffers: shared hit=266
+ Planning Time: 0.271 ms
+ Execution Time: 4.129 ms
 (41 rows)
 
 == 4. EXPLAIN ANALYZE: same query with the active-only filter (what the app runs) ==
-                                                                                        QUERY PLAN                                                                                        
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Limit  (cost=5630.24..5630.26 rows=5 width=72) (actual time=11.682..11.685 rows=5 loops=1)
-   Buffers: shared hit=9023
-   ->  Sort  (cost=5630.24..5634.23 rows=1594 width=72) (actual time=11.681..11.683 rows=5 loops=1)
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=5446.32..5446.33 rows=5 width=72) (actual time=2.313..2.315 rows=5 loops=1)
+   Buffers: shared hit=1628
+   ->  Sort  (cost=5446.32..5450.03 rows=1485 width=72) (actual time=2.312..2.314 rows=5 loops=1)
          Sort Key: ((e.embedding <=> chunk_embeddings.embedding))
          Sort Method: top-N heapsort  Memory: 27kB
-         Buffers: shared hit=9023
-         ->  Nested Loop  (cost=1.47..5603.77 rows=1594 width=72) (actual time=0.028..11.064 rows=2970 loops=1)
-               Buffers: shared hit=9023
-               ->  Limit  (cost=0.00..1.95 rows=1 width=2754) (actual time=0.010..0.011 rows=1 loops=1)
+         Buffers: shared hit=1628
+         ->  Nested Loop  (cost=294.85..5421.65 rows=1485 width=72) (actual time=0.552..2.198 rows=2970 loops=1)
+               Buffers: shared hit=1628
+               ->  Limit  (cost=0.00..2.09 rows=1 width=2772) (actual time=0.002..0.003 rows=1 loops=1)
                      Buffers: shared hit=5
-                     ->  Seq Scan on chunk_embeddings  (cost=0.00..6212.21 rows=3189 width=2754) (actual time=0.010..0.010 rows=1 loops=1)
+                     ->  Seq Scan on chunk_embeddings  (cost=0.00..6209.62 rows=2970 width=2772) (actual time=0.002..0.003 rows=1 loops=1)
                            Filter: ((model_key)::text = 'e5_correct'::text)
                            Rows Removed by Filter: 18
                            Buffers: shared hit=5
-               ->  Nested Loop  (cost=1.47..5573.91 rows=1594 width=2810) (actual time=0.015..8.784 rows=2970 loops=1)
-                     Buffers: shared hit=9018
-                     ->  Hash Join  (cost=1.19..148.99 rows=1485 width=56) (actual time=0.010..1.222 rows=2970 loops=1)
-                           Hash Cond: (c.document_id = d.id)
+               ->  Hash Join  (cost=294.85..5393.57 rows=1485 width=2828) (actual time=0.549..1.054 rows=2970 loops=1)
+                     Hash Cond: (e.chunk_id = c.id)
+                     Buffers: shared hit=1623
+                     ->  Bitmap Heap Scan on chunk_embeddings e  (cost=127.30..5200.03 rows=2970 width=2780) (actual time=0.159..0.411 rows=2970 loops=1)
+                           Recheck Cond: ((model_key)::text = 'e5_correct'::text)
+                           Heap Blocks: exact=1488
+                           Buffers: shared hit=1515
+                           ->  Bitmap Index Scan on ix_embeddings_model_chunk  (cost=0.00..126.56 rows=2970 width=0) (actual time=0.095..0.095 rows=2970 loops=1)
+                                 Index Cond: ((model_key)::text = 'e5_correct'::text)
+                                 Buffers: shared hit=27
+                     ->  Hash  (cost=148.99..148.99 rows=1485 width=56) (actual time=0.389..0.390 rows=2970 loops=1)
+                           Buckets: 4096 (originally 2048)  Batches: 1 (originally 1)  Memory Usage: 319kB
                            Buffers: shared hit=108
-                           ->  Seq Scan on chunks c  (cost=0.00..136.70 rows=2970 width=24) (actual time=0.001..0.309 rows=2970 loops=1)
-                                 Buffers: shared hit=107
-                           ->  Hash  (cost=1.12..1.12 rows=5 width=64) (actual time=0.006..0.006 rows=10 loops=1)
-                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
-                                 Buffers: shared hit=1
-                                 ->  Seq Scan on documents d  (cost=0.00..1.12 rows=5 width=64) (actual time=0.003..0.004 rows=10 loops=1)
-                                       Filter: (active AND ((index_status)::text = 'COMPLETED'::text))
+                           ->  Hash Join  (cost=1.19..148.99 rows=1485 width=56) (actual time=0.004..0.239 rows=2970 loops=1)
+                                 Hash Cond: (c.document_id = d.id)
+                                 Buffers: shared hit=108
+                                 ->  Seq Scan on chunks c  (cost=0.00..136.70 rows=2970 width=24) (actual time=0.000..0.068 rows=2970 loops=1)
+                                       Buffers: shared hit=107
+                                 ->  Hash  (cost=1.12..1.12 rows=5 width=64) (actual time=0.002..0.003 rows=10 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
                                        Buffers: shared hit=1
-                     ->  Index Scan using chunk_embeddings_chunk_id_model_key_key on chunk_embeddings e  (cost=0.29..3.65 rows=1 width=2762) (actual time=0.002..0.002 rows=1 loops=2970)
-                           Index Cond: ((chunk_id = c.id) AND ((model_key)::text = 'e5_correct'::text))
-                           Buffers: shared hit=8910
+                                       ->  Seq Scan on documents d  (cost=0.00..1.12 rows=5 width=64) (actual time=0.001..0.002 rows=10 loops=1)
+                                             Filter: (active AND ((index_status)::text = 'COMPLETED'::text))
+                                             Buffers: shared hit=1
  Planning:
-   Buffers: shared hit=34
- Planning Time: 0.335 ms
- Execution Time: 11.711 ms
-(34 rows)
+   Buffers: shared hit=32
+ Planning Time: 0.125 ms
+ Execution Time: 2.325 ms
+(42 rows)
 
+== 5. EXPLAIN ANALYZE: active-only filter with 1 document deactivated (rolled back) ==
+BEGIN
+UPDATE 1
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=5446.32..5446.33 rows=5 width=72) (actual time=1.881..1.882 rows=5 loops=1)
+   Buffers: shared hit=1628
+   ->  Sort  (cost=5446.32..5450.03 rows=1485 width=72) (actual time=1.881..1.881 rows=5 loops=1)
+         Sort Key: ((e.embedding <=> chunk_embeddings.embedding))
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=1628
+         ->  Nested Loop  (cost=294.85..5421.65 rows=1485 width=72) (actual time=0.521..1.797 rows=2257 loops=1)
+               Buffers: shared hit=1628
+               ->  Limit  (cost=0.00..2.09 rows=1 width=2772) (actual time=0.003..0.003 rows=1 loops=1)
+                     Buffers: shared hit=5
+                     ->  Seq Scan on chunk_embeddings  (cost=0.00..6209.62 rows=2970 width=2772) (actual time=0.003..0.003 rows=1 loops=1)
+                           Filter: ((model_key)::text = 'e5_correct'::text)
+                           Rows Removed by Filter: 18
+                           Buffers: shared hit=5
+               ->  Hash Join  (cost=294.85..5393.57 rows=1485 width=2828) (actual time=0.517..0.992 rows=2257 loops=1)
+                     Hash Cond: (e.chunk_id = c.id)
+                     Buffers: shared hit=1623
+                     ->  Bitmap Heap Scan on chunk_embeddings e  (cost=127.30..5200.03 rows=2970 width=2780) (actual time=0.144..0.432 rows=2970 loops=1)
+                           Recheck Cond: ((model_key)::text = 'e5_correct'::text)
+                           Heap Blocks: exact=1488
+                           Buffers: shared hit=1515
+                           ->  Bitmap Index Scan on ix_embeddings_model_chunk  (cost=0.00..126.56 rows=2970 width=0) (actual time=0.088..0.088 rows=2970 loops=1)
+                                 Index Cond: ((model_key)::text = 'e5_correct'::text)
+                                 Buffers: shared hit=27
+                     ->  Hash  (cost=148.99..148.99 rows=1485 width=56) (actual time=0.371..0.371 rows=2257 loops=1)
+                           Buckets: 4096 (originally 2048)  Batches: 1 (originally 1)  Memory Usage: 271kB
+                           Buffers: shared hit=108
+                           ->  Hash Join  (cost=1.19..148.99 rows=1485 width=56) (actual time=0.004..0.270 rows=2257 loops=1)
+                                 Hash Cond: (c.document_id = d.id)
+                                 Buffers: shared hit=108
+                                 ->  Seq Scan on chunks c  (cost=0.00..136.70 rows=2970 width=24) (actual time=0.001..0.074 rows=2970 loops=1)
+                                       Buffers: shared hit=107
+                                 ->  Hash  (cost=1.12..1.12 rows=5 width=64) (actual time=0.003..0.003 rows=9 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on documents d  (cost=0.00..1.12 rows=5 width=64) (actual time=0.001..0.001 rows=9 loops=1)
+                                             Filter: (active AND ((index_status)::text = 'COMPLETED'::text))
+                                             Rows Removed by Filter: 1
+                                             Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=32
+ Planning Time: 0.134 ms
+ Execution Time: 1.890 ms
+(43 rows)
+
+ROLLBACK

@@ -62,7 +62,7 @@ The scripts marked *host* call the API with `requests`, which is not in the API 
 read the database directly.
 
 1. Upload `corpus/*.pdf` through the UI and wait until every document is READY.
-2. *host* `python3 evaluation/label_helper.py pool` builds `judging_sheet.csv`; two people grade it independently;
+2. *host* `python3 evaluation/label_helper.py pool` builds `judging_sheet.csv`; grade the blind pairs in the sheet;
    then `python3 evaluation/label_helper.py merge` writes the labels and `judging_summary.md`.
 3. *host* `python3 evaluation/run_benchmark.py` writes `benchmark_results.csv` and `benchmark_table.md`
    (the single table, plus per language, per length and the cost of the wrong E5 settings).

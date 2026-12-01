@@ -34,3 +34,14 @@ FROM (SELECT embedding AS v FROM chunk_embeddings WHERE model_key='e5_correct' L
      chunk_embeddings e JOIN chunks c ON c.id=e.chunk_id JOIN documents d ON d.id=c.document_id
 WHERE e.model_key='e5_correct' AND d.active=TRUE AND d.index_status='COMPLETED'
 ORDER BY e.embedding <=> q.v LIMIT 5;
+
+\echo '== 5. EXPLAIN ANALYZE: active-only filter with 1 document deactivated (rolled back) =='
+BEGIN;
+UPDATE documents SET active = FALSE WHERE filename = 'Inteligencia_artificial.pdf';
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT c.id, d.filename, 1 - (e.embedding <=> q.v) AS similarity
+FROM (SELECT embedding AS v FROM chunk_embeddings WHERE model_key='e5_correct' LIMIT 1) q,
+     chunk_embeddings e JOIN chunks c ON c.id=e.chunk_id JOIN documents d ON d.id=c.document_id
+WHERE e.model_key='e5_correct' AND d.active=TRUE AND d.index_status='COMPLETED'
+ORDER BY e.embedding <=> q.v LIMIT 5;
+ROLLBACK;

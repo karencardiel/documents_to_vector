@@ -113,8 +113,18 @@ def test_declared_settings_are_reported():
 
 
 def test_citation_parser():
-    text = "A [manual v2.pdf, chunk #12] y [notas.txt, Chunk 3]. Repetido [notas.txt, chunk #3]."
-    assert extract_citations(text) == [("manual v2.pdf", 12), ("notas.txt", 3)]
+    text = (
+        "A [manual v2.pdf, chunk #12] y [notas.txt, Chunk 3]. Repetido [notas.txt, chunk #3]. "
+        "Agrupadas [doc.pdf, chunk #4, chunk #16] y [ia.pdf, chunk #436, #437]."
+    )
+    assert extract_citations(text) == [
+        ("manual v2.pdf", 12),
+        ("notas.txt", 3),
+        ("doc.pdf", 4),
+        ("doc.pdf", 16),
+        ("ia.pdf", 436),
+        ("ia.pdf", 437),
+    ]
 
 
 def test_endpoint_returns_503_without_key(monkeypatch):

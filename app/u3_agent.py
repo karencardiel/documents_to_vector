@@ -27,7 +27,10 @@ SYSTEM_PROMPT = (
     "without citations. Reply in the same language as the user's question."
 )
 
-CITATION_RE = re.compile(r"([^\[\]\n;,]+?\.[A-Za-z0-9]{2,5}),\s*chunk\s*#?\s*(\d+)", re.IGNORECASE)
+CITATION_RE = re.compile(
+    r"([^\[\]\n;,]+?\.[A-Za-z0-9]{2,5}),\s*(chunk\s*#?\s*\d+(?:\s*,\s*(?:chunk\s*)?#?\s*\d+)*)",
+    re.IGNORECASE,
+)
 
 
 def tool_schema() -> list[dict]:
@@ -51,11 +54,13 @@ def tool_schema() -> list[dict]:
 
 def extract_citations(answer: str) -> list[tuple[str, int]]:
     seen, out = set(), []
-    for fname, pos in CITATION_RE.findall(answer or ""):
-        key = (fname.strip(), int(pos))
-        if key not in seen:
-            seen.add(key)
-            out.append(key)
+    for fname, chunks_part in CITATION_RE.findall(answer or ""):
+        clean_name = fname.strip()
+        for pos in re.findall(r"\d+", chunks_part):
+            key = (clean_name, int(pos))
+            if key not in seen:
+                seen.add(key)
+                out.append(key)
     return out
 
 

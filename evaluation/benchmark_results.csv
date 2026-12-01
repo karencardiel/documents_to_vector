@@ -1,101 +1,101 @@
 ﻿query_id,query,language,query_type,length,config,recall_at_5,mrr_at_10,ndcg_at_10,first_relevant_rank,top1,top1_similarity
-Q01,convergence to unique optimal solution,en,factual,short,own_simcse,0.0,0.1,0.06362078819895171,10,Algorithms_for_constrained_optimal_transport.pdf#36,0.8298
-Q01,convergence to unique optimal solution,en,factual,short,multilingual_minilm,0.15384615384615385,0.3333333333333333,0.4092727151605027,3,Algorithms_for_constrained_optimal_transport.pdf#2,0.6611
-Q01,convergence to unique optimal solution,en,factual,short,e5_correct,0.15384615384615385,0.5,0.38589303732090635,2,Algorithms_for_constrained_optimal_transport.pdf#2,0.867
-Q01,convergence to unique optimal solution,en,factual,short,e5_no_prefix,0.23076923076923078,0.3333333333333333,0.42566281055137817,3,Algorithms_for_constrained_optimal_transport.pdf#2,0.8683
-Q01,convergence to unique optimal solution,en,factual,short,e5_swapped,0.3076923076923077,1.0,0.693761356516045,1,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#21,0.8616
-Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,own_simcse,0.0,0.14285714285714285,0.3333333333333333,7,Algorithms_for_constrained_optimal_transport.pdf#10,0.8727
-Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,multilingual_minilm,0.0,0.0,0.0,,Algorithms_for_constrained_optimal_transport.pdf#10,0.7078
-Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,e5_correct,0.0,0.125,0.31546487678572877,8,Algorithms_for_constrained_optimal_transport.pdf#10,0.8705
-Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,e5_no_prefix,1.0,0.2,0.38685280723454163,5,Algorithms_for_constrained_optimal_transport.pdf#10,0.8714
-Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,e5_swapped,0.0,0.0,0.0,,Algorithms_for_constrained_optimal_transport.pdf#10,0.8841
-Q03,What is transport's global GDP contribution?,en,factual,short,own_simcse,0.0,0.0,0.0,,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#14,0.8031
-Q03,What is transport's global GDP contribution?,en,factual,short,multilingual_minilm,1.0,0.3333333333333333,0.5,3,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#13,0.7195
-Q03,What is transport's global GDP contribution?,en,factual,short,e5_correct,0.0,0.1111111111111111,0.3010299956639812,9,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#13,0.8473
-Q03,What is transport's global GDP contribution?,en,factual,short,e5_no_prefix,0.0,0.0,0.0,,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#13,0.8551
-Q03,What is transport's global GDP contribution?,en,factual,short,e5_swapped,0.0,0.0,0.0,,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#28,0.861
-Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,own_simcse,1.0,0.3333333333333333,0.5,3,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#430,0.8298
-Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,multilingual_minilm,0.0,0.14285714285714285,0.3333333333333333,7,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.7664
-Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,e5_correct,1.0,0.25,0.43067655807339306,4,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.8839
-Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,e5_no_prefix,1.0,0.2,0.38685280723454163,5,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.8966
-Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,e5_swapped,0.0,0.16666666666666666,0.3562071871080222,6,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.887
-Q05,What is cloud computing,en,factual,short,own_simcse,0.6666666666666666,0.3333333333333333,0.45676225929604214,3,Cloud_computing.pdf#1,0.7505
-Q05,What is cloud computing,en,factual,short,multilingual_minilm,0.3333333333333333,0.2,0.09364787839833931,5,Cloud_computing.pdf#129,0.8163
-Q05,What is cloud computing,en,factual,short,e5_correct,0.0,0.0,0.0,,Cloud_computing.pdf#129,0.8737
-Q05,What is cloud computing,en,factual,short,e5_no_prefix,0.3333333333333333,0.2,0.09364787839833931,5,Cloud_computing.pdf#186,0.8582
-Q05,What is cloud computing,en,factual,short,e5_swapped,0.0,0.16666666666666666,0.3812124981123705,6,Cloud_computing.pdf#292,0.8703
-Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,own_simcse,0.3333333333333333,1.0,0.7262287617954056,1,Cloud_computing.pdf#10,0.8472
-Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,multilingual_minilm,0.3333333333333333,1.0,0.7262287617954056,1,Cloud_computing.pdf#10,0.6558
-Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,e5_correct,0.3333333333333333,1.0,0.8025953174147523,1,Cloud_computing.pdf#10,0.8491
-Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,e5_no_prefix,0.6666666666666666,1.0,0.8472668887613066,1,Cloud_computing.pdf#10,0.8713
-Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,e5_swapped,1.0,1.0,0.9726097514324383,1,Cloud_computing.pdf#10,0.8686
-Q07,Algoritmos Genéticos (AG),es,factual,short,own_simcse,0.3333333333333333,1.0,0.7262287617954056,1,Cromosoma__computacio_n_evolutiva_.pdf#0,0.8228
-Q07,Algoritmos Genéticos (AG),es,factual,short,multilingual_minilm,0.6666666666666666,1.0,0.7002755876478819,1,Cromosoma__computacio_n_evolutiva_.pdf#20,0.7764
-Q07,Algoritmos Genéticos (AG),es,factual,short,e5_correct,0.3333333333333333,0.5,0.49211310031871064,2,Cromosoma__computacio_n_evolutiva_.pdf#19,0.8737
-Q07,Algoritmos Genéticos (AG),es,factual,short,e5_no_prefix,0.6666666666666666,0.3333333333333333,0.510174386089195,3,Cromosoma__computacio_n_evolutiva_.pdf#19,0.8949
-Q07,Algoritmos Genéticos (AG),es,factual,short,e5_swapped,0.6666666666666666,0.5,0.6492131909804622,2,Cromosoma__computacio_n_evolutiva_.pdf#19,0.8755
-Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,own_simcse,0.0,0.0,0.0,,Cromosoma__computacio_n_evolutiva_.pdf#10,0.9246
-Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,multilingual_minilm,1.0,0.3333333333333333,0.5,3,Cromosoma__computacio_n_evolutiva_.pdf#10,0.8278
-Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,e5_correct,0.0,0.1111111111111111,0.3010299956639812,9,Cromosoma__computacio_n_evolutiva_.pdf#10,0.9288
-Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,e5_no_prefix,0.0,0.0,0.0,,Cromosoma__computacio_n_evolutiva_.pdf#10,0.9376
-Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,e5_swapped,1.0,0.3333333333333333,0.5,3,Cromosoma__computacio_n_evolutiva_.pdf#10,0.91
-Q09,algorithm used for searching vector data,en,factual,short,own_simcse,0.6666666666666666,0.3333333333333333,0.5536002502110464,3,Hierarchical_navigable_small_world.pdf#29,0.8331
-Q09,algorithm used for searching vector data,en,factual,short,multilingual_minilm,0.3333333333333333,1.0,0.8069208464393397,1,Hierarchical_navigable_small_world.pdf#2,0.7563
-Q09,algorithm used for searching vector data,en,factual,short,e5_correct,0.6666666666666666,1.0,0.8304853296300547,1,Hierarchical_navigable_small_world.pdf#2,0.8899
-Q09,algorithm used for searching vector data,en,factual,short,e5_no_prefix,0.3333333333333333,1.0,0.7262287617954056,1,Hierarchical_navigable_small_world.pdf#2,0.8917
-Q09,algorithm used for searching vector data,en,factual,short,e5_swapped,0.6666666666666666,1.0,0.8472668887613066,1,Hierarchical_navigable_small_world.pdf#2,0.8863
-Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,own_simcse,0.0,0.16666666666666666,0.3562071871080222,6,Hierarchical_navigable_small_world.pdf#10,0.8481
-Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,multilingual_minilm,1.0,0.5,0.6309297535714575,2,Hierarchical_navigable_small_world.pdf#10,0.6733
-Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,e5_correct,0.0,0.16666666666666666,0.3562071871080222,6,Hierarchical_navigable_small_world.pdf#10,0.8828
-Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,e5_no_prefix,0.0,0.16666666666666666,0.3562071871080222,6,Hierarchical_navigable_small_world.pdf#10,0.8979
-Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,e5_swapped,0.0,0.16666666666666666,0.3562071871080222,6,Hierarchical_navigable_small_world.pdf#10,0.892
+Q01,How do the authors prove convergence?,en,factual,short,own_simcse,0.0,0.16666666666666666,0.1494167046243801,6,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#130,0.7295
+Q01,How do the authors prove convergence?,en,factual,short,multilingual_minilm,0.25,1.0,0.4458868998388036,1,Algorithms_for_constrained_optimal_transport.pdf#2,0.6127
+Q01,How do the authors prove convergence?,en,factual,short,e5_correct,0.375,1.0,0.7000775262239524,1,Algorithms_for_constrained_optimal_transport.pdf#2,0.846
+Q01,How do the authors prove convergence?,en,factual,short,e5_no_prefix,0.25,1.0,0.6071147462191698,1,Algorithms_for_constrained_optimal_transport.pdf#2,0.8467
+Q01,How do the authors prove convergence?,en,factual,short,e5_swapped,0.25,0.3333333333333333,0.3256119307946674,3,Algorithms_for_constrained_optimal_transport.pdf#96,0.8544
+Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,own_simcse,0.3333333333333333,1.0,0.8585569093660281,1,Algorithms_for_constrained_optimal_transport.pdf#10,0.8727
+Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,multilingual_minilm,0.3333333333333333,1.0,0.7165445998693135,1,Algorithms_for_constrained_optimal_transport.pdf#10,0.7078
+Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,e5_correct,0.3333333333333333,1.0,0.8006959120552163,1,Algorithms_for_constrained_optimal_transport.pdf#10,0.8705
+Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,e5_no_prefix,0.5,1.0,0.7196549500199593,1,Algorithms_for_constrained_optimal_transport.pdf#10,0.8714
+Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,long,e5_swapped,0.3333333333333333,1.0,0.6467280617069474,1,Algorithms_for_constrained_optimal_transport.pdf#10,0.8841
+Q03,What is transport's global GDP contribution?,en,factual,short,own_simcse,0.6666666666666666,0.5,0.6951868998726222,2,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#14,0.8031
+Q03,What is transport's global GDP contribution?,en,factual,short,multilingual_minilm,0.6666666666666666,1.0,0.9733360964168419,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#13,0.7195
+Q03,What is transport's global GDP contribution?,en,factual,short,e5_correct,0.6666666666666666,1.0,0.9072836011519267,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#13,0.8473
+Q03,What is transport's global GDP contribution?,en,factual,short,e5_no_prefix,0.6666666666666666,1.0,0.9072836011519267,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#13,0.8551
+Q03,What is transport's global GDP contribution?,en,factual,short,e5_swapped,0.6666666666666666,0.5,0.6291344046077069,2,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#28,0.861
+Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,own_simcse,0.375,1.0,0.6429598661840331,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#430,0.8298
+Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,multilingual_minilm,0.5,1.0,0.7155679436703593,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.7664
+Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,e5_correct,0.5,1.0,0.7230366562589347,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.8839
+Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,e5_no_prefix,0.5,1.0,0.634065253456864,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.8966
+Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,long,e5_swapped,0.5,1.0,0.6625684168901188,1,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#10,0.887
+Q05,What is cloud computing?,en,factual,short,own_simcse,0.2,1.0,0.6062493248765826,1,Cloud_computing.pdf#1,0.7571
+Q05,What is cloud computing?,en,factual,short,multilingual_minilm,0.2,1.0,0.6670824020895456,1,Cloud_computing.pdf#1,0.8047
+Q05,What is cloud computing?,en,factual,short,e5_correct,0.2,0.5,0.5046659786053808,2,Cloud_computing.pdf#129,0.8693
+Q05,What is cloud computing?,en,factual,short,e5_no_prefix,0.2,0.25,0.39220853152743707,4,Cloud_computing.pdf#129,0.8683
+Q05,What is cloud computing?,en,factual,short,e5_swapped,0.0,0.1,0.058415118600262037,10,Cloud_computing.pdf#292,0.8563
+Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,own_simcse,1.0,1.0,1.0,1,Cloud_computing.pdf#10,0.8472
+Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,multilingual_minilm,1.0,1.0,1.0,1,Cloud_computing.pdf#10,0.6558
+Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,e5_correct,1.0,1.0,1.0,1,Cloud_computing.pdf#10,0.8491
+Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,e5_no_prefix,1.0,1.0,1.0,1,Cloud_computing.pdf#10,0.8713
+Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,long,e5_swapped,1.0,1.0,1.0,1,Cloud_computing.pdf#10,0.8686
+Q07,¿Cómo representan cromosomas los algoritmos genéticos?,es,factual,short,own_simcse,0.0,0.0,0.0,,Neurociencia.pdf#31,0.9199
+Q07,¿Cómo representan cromosomas los algoritmos genéticos?,es,factual,short,multilingual_minilm,0.3,0.5,0.4430036640375358,2,Cromosoma__computacio_n_evolutiva_.pdf#0,0.8991
+Q07,¿Cómo representan cromosomas los algoritmos genéticos?,es,factual,short,e5_correct,0.4,1.0,0.7824276471616283,1,Cromosoma__computacio_n_evolutiva_.pdf#5,0.8936
+Q07,¿Cómo representan cromosomas los algoritmos genéticos?,es,factual,short,e5_no_prefix,0.4,1.0,0.7432296500341654,1,Cromosoma__computacio_n_evolutiva_.pdf#5,0.8994
+Q07,¿Cómo representan cromosomas los algoritmos genéticos?,es,factual,short,e5_swapped,0.4,0.5,0.497345596295293,2,Cromosoma__computacio_n_evolutiva_.pdf#0,0.898
+Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,own_simcse,0.5,1.0,0.8262346571285599,1,Cromosoma__computacio_n_evolutiva_.pdf#10,0.9246
+Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,multilingual_minilm,0.5,1.0,0.8262346571285599,1,Cromosoma__computacio_n_evolutiva_.pdf#10,0.8278
+Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,e5_correct,1.0,1.0,0.9639404333166532,1,Cromosoma__computacio_n_evolutiva_.pdf#10,0.9288
+Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,e5_no_prefix,1.0,1.0,0.9639404333166532,1,Cromosoma__computacio_n_evolutiva_.pdf#10,0.9376
+Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,long,e5_swapped,1.0,1.0,0.9327783893101107,1,Cromosoma__computacio_n_evolutiva_.pdf#10,0.91
+Q09,How does HNSW search vector data?,en,paraphrase,short,own_simcse,0.0,0.1111111111111111,0.14541765751081445,9,Hierarchical_navigable_small_world.pdf#3,0.848
+Q09,How does HNSW search vector data?,en,paraphrase,short,multilingual_minilm,0.4,1.0,0.6849966229370282,1,Hierarchical_navigable_small_world.pdf#4,0.7851
+Q09,How does HNSW search vector data?,en,paraphrase,short,e5_correct,0.6,0.5,0.7238175934880559,2,Hierarchical_navigable_small_world.pdf#29,0.9035
+Q09,How does HNSW search vector data?,en,paraphrase,short,e5_no_prefix,0.6,0.5,0.7201343921658494,2,Hierarchical_navigable_small_world.pdf#29,0.9025
+Q09,How does HNSW search vector data?,en,paraphrase,short,e5_swapped,0.6,0.5,0.6730207027353211,2,Hierarchical_navigable_small_world.pdf#29,0.8751
+Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,own_simcse,0.5,1.0,0.9311247696186229,1,Hierarchical_navigable_small_world.pdf#10,0.8481
+Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,multilingual_minilm,0.5,1.0,0.7424693355471289,1,Hierarchical_navigable_small_world.pdf#10,0.6733
+Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,e5_correct,0.75,1.0,0.8520798468101465,1,Hierarchical_navigable_small_world.pdf#10,0.8828
+Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,e5_no_prefix,0.75,1.0,0.8368826909859715,1,Hierarchical_navigable_small_world.pdf#10,0.8979
+Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,long,e5_swapped,0.75,1.0,0.8368826909859715,1,Hierarchical_navigable_small_world.pdf#10,0.892
 Q11,¿Qué es la inteligencia artificial?,es,factual,short,own_simcse,0.0,0.0,0.0,,Neurociencia.pdf#33,0.8933
-Q11,¿Qué es la inteligencia artificial?,es,factual,short,multilingual_minilm,1.0,1.0,1.0,1,Inteligencia_artificial.pdf#1,0.8729
-Q11,¿Qué es la inteligencia artificial?,es,factual,short,e5_correct,1.0,1.0,0.8772153153380493,1,Inteligencia_artificial.pdf#29,0.9033
-Q11,¿Qué es la inteligencia artificial?,es,factual,short,e5_no_prefix,1.0,1.0,1.0,1,Inteligencia_artificial.pdf#29,0.8919
-Q11,¿Qué es la inteligencia artificial?,es,factual,short,e5_swapped,0.5,1.0,0.8315546295836226,1,Inteligencia_artificial.pdf#1,0.884
+Q11,¿Qué es la inteligencia artificial?,es,factual,short,multilingual_minilm,0.75,1.0,0.7543255850394589,1,Inteligencia_artificial.pdf#1,0.8729
+Q11,¿Qué es la inteligencia artificial?,es,factual,short,e5_correct,0.75,1.0,0.6974551646789489,1,Inteligencia_artificial.pdf#29,0.9033
+Q11,¿Qué es la inteligencia artificial?,es,factual,short,e5_no_prefix,0.75,1.0,0.6974551646789489,1,Inteligencia_artificial.pdf#29,0.8919
+Q11,¿Qué es la inteligencia artificial?,es,factual,short,e5_swapped,0.25,1.0,0.35522172288712406,1,Inteligencia_artificial.pdf#1,0.884
 Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,own_simcse,0.0,0.0,0.0,,Neurociencia.pdf#33,0.9237
-Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,multilingual_minilm,0.0,0.0,0.0,,Inteligencia_artificial.pdf#10,0.7348
-Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,e5_correct,0.0,0.1111111111111111,0.3010299956639812,9,Inteligencia_artificial.pdf#10,0.8581
-Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,e5_no_prefix,0.0,0.125,0.31546487678572877,8,Inteligencia_artificial.pdf#10,0.864
-Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,e5_swapped,0.0,0.0,0.0,,Inteligencia_artificial.pdf#32,0.8634
-Q13,espacio personal puede estudiarse,es,factual,short,own_simcse,1.0,1.0,1.0,1,Neurociencia.pdf#17,0.8726
-Q13,espacio personal puede estudiarse,es,factual,short,multilingual_minilm,1.0,1.0,1.0,1,Neurociencia.pdf#17,0.5501
-Q13,espacio personal puede estudiarse,es,factual,short,e5_correct,1.0,0.3333333333333333,0.5,3,Neurociencia.pdf#18,0.8581
-Q13,espacio personal puede estudiarse,es,factual,short,e5_no_prefix,0.0,0.1111111111111111,0.3010299956639812,9,Neurociencia.pdf#18,0.8604
-Q13,espacio personal puede estudiarse,es,factual,short,e5_swapped,0.0,0.125,0.31546487678572877,8,Neurociencia.pdf#18,0.8656
-Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,paraphrase,long,own_simcse,0.0,0.0,0.0,,Neurociencia.pdf#29,0.9292
-Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,paraphrase,long,multilingual_minilm,1.0,0.5,0.6309297535714575,2,Neurociencia.pdf#10,0.7369
-Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,paraphrase,long,e5_correct,1.0,0.2,0.38685280723454163,5,Neurociencia.pdf#10,0.8525
-Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,paraphrase,long,e5_no_prefix,1.0,0.3333333333333333,0.5,3,Neurociencia.pdf#10,0.8689
-Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,paraphrase,long,e5_swapped,1.0,0.5,0.6309297535714575,2,Neurociencia.pdf#10,0.8728
-Q15,psiconautas ya que viajan,es,factual,short,own_simcse,1.0,0.5,0.6309297535714575,2,Neurociencia.pdf#13,0.8412
-Q15,psiconautas ya que viajan,es,factual,short,multilingual_minilm,0.0,0.0,0.0,,Cromosoma__computacio_n_evolutiva_.pdf#37,0.5898
-Q15,psiconautas ya que viajan,es,factual,short,e5_correct,1.0,0.5,0.6309297535714575,2,Psicona_utica.pdf#19,0.8478
-Q15,psiconautas ya que viajan,es,factual,short,e5_no_prefix,0.0,0.16666666666666666,0.3562071871080222,6,Psicona_utica.pdf#19,0.8606
-Q15,psiconautas ya que viajan,es,factual,short,e5_swapped,0.0,0.14285714285714285,0.3333333333333333,7,Psicona_utica.pdf#19,0.8551
-Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,own_simcse,0.3333333333333333,0.2,0.31226451941266875,5,Neurociencia.pdf#28,0.9025
-Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,multilingual_minilm,0.3333333333333333,1.0,0.8069208464393397,1,Psicona_utica.pdf#18,0.8046
-Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,e5_correct,0.6666666666666666,1.0,0.819876640193745,1,Psicona_utica.pdf#18,0.8763
-Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,e5_no_prefix,0.6666666666666666,1.0,0.819876640193745,1,Psicona_utica.pdf#18,0.8844
-Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,e5_swapped,0.3333333333333333,1.0,0.8124580632741002,1,Psicona_utica.pdf#18,0.8764
-Q17,spectral dimension ds value,en,factual,short,own_simcse,0.3333333333333333,1.0,0.8025953174147523,1,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#235,0.822
-Q17,spectral dimension ds value,en,factual,short,multilingual_minilm,0.3333333333333333,0.25,0.4634375184463626,4,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#43,0.845
-Q17,spectral dimension ds value,en,factual,short,e5_correct,0.3333333333333333,0.2,0.2809436351950179,5,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#43,0.8932
-Q17,spectral dimension ds value,en,factual,short,e5_no_prefix,0.3333333333333333,0.2,0.3573101908143646,5,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#43,0.8867
-Q17,spectral dimension ds value,en,factual,short,e5_swapped,0.3333333333333333,0.5,0.45819933371607996,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#188,0.8586
-Q18,What is the spectral dimension ds for these kernels?,en,paraphrase,long,own_simcse,0.0,0.0,0.0,,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#45,0.8499
-Q18,What is the spectral dimension ds for these kernels?,en,paraphrase,long,multilingual_minilm,0.0,0.125,0.22909966685803998,8,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#43,0.7127
-Q18,What is the spectral dimension ds for these kernels?,en,paraphrase,long,e5_correct,0.3333333333333333,0.5,0.45819933371607996,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#179,0.8836
-Q18,What is the spectral dimension ds for these kernels?,en,paraphrase,long,e5_no_prefix,0.3333333333333333,0.5,0.45819933371607996,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#179,0.883
-Q18,What is the spectral dimension ds for these kernels?,en,paraphrase,long,e5_swapped,0.6666666666666666,0.5,0.6324316318492103,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#179,0.8717
-Q19,density power divergence introduced by Basu,en,factual,short,own_simcse,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#0,0.7607
-Q19,density power divergence introduced by Basu,en,factual,short,multilingual_minilm,0.0,0.14285714285714285,0.3333333333333333,7,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#390,0.8108
-Q19,density power divergence introduced by Basu,en,factual,short,e5_correct,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#2,0.8883
-Q19,density power divergence introduced by Basu,en,factual,short,e5_no_prefix,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#2,0.8953
-Q19,density power divergence introduced by Basu,en,factual,short,e5_swapped,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#2,0.8742
-Q20,we propose a robust test for parameter change using a divergence based method,en,paraphrase,long,own_simcse,0.0,0.125,0.31546487678572877,8,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#293,0.901
-Q20,we propose a robust test for parameter change using a divergence based method,en,paraphrase,long,multilingual_minilm,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#19,0.8696
-Q20,we propose a robust test for parameter change using a divergence based method,en,paraphrase,long,e5_correct,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#19,0.9499
-Q20,we propose a robust test for parameter change using a divergence based method,en,paraphrase,long,e5_no_prefix,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#19,0.9598
-Q20,we propose a robust test for parameter change using a divergence based method,en,paraphrase,long,e5_swapped,0.0,0.0,0.0,,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#19,0.9252
+Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,multilingual_minilm,0.25,1.0,0.7967288452139165,1,Inteligencia_artificial.pdf#10,0.7348
+Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,e5_correct,0.75,1.0,0.8903894887369824,1,Inteligencia_artificial.pdf#10,0.8581
+Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,e5_no_prefix,0.5,1.0,0.8740642370870833,1,Inteligencia_artificial.pdf#10,0.864
+Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,long,e5_swapped,0.5,0.5,0.4671445995090871,2,Inteligencia_artificial.pdf#32,0.8634
+Q13,¿Cómo se estudia el espacio personal?,es,paraphrase,short,own_simcse,0.0,0.0,0.0,,Neurociencia.pdf#29,0.9128
+Q13,¿Cómo se estudia el espacio personal?,es,paraphrase,short,multilingual_minilm,0.75,1.0,0.8903894887369824,1,Neurociencia.pdf#18,0.5808
+Q13,¿Cómo se estudia el espacio personal?,es,paraphrase,short,e5_correct,0.75,1.0,0.9055866445611575,1,Neurociencia.pdf#18,0.8508
+Q13,¿Cómo se estudia el espacio personal?,es,paraphrase,short,e5_no_prefix,0.75,1.0,0.8903894887369824,1,Neurociencia.pdf#18,0.8581
+Q13,¿Cómo se estudia el espacio personal?,es,paraphrase,short,e5_swapped,0.5,1.0,0.9095037858764853,1,Neurociencia.pdf#18,0.8539
+Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,factual,long,own_simcse,0.0,0.0,0.0,,Neurociencia.pdf#29,0.9292
+Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,factual,long,multilingual_minilm,0.6666666666666666,1.0,0.9201391024327498,1,Neurociencia.pdf#10,0.7369
+Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,factual,long,e5_correct,0.6666666666666666,1.0,0.9651911745127936,1,Neurociencia.pdf#10,0.8525
+Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,factual,long,e5_no_prefix,0.6666666666666666,1.0,0.9167146311087492,1,Neurociencia.pdf#10,0.8689
+Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,factual,long,e5_swapped,0.6666666666666666,1.0,0.9061059416724394,1,Neurociencia.pdf#10,0.8728
+Q15,¿Quién acuñó el término psiconautas?,es,factual,short,own_simcse,0.0,0.0,0.0,,Neurociencia.pdf#29,0.9278
+Q15,¿Quién acuñó el término psiconautas?,es,factual,short,multilingual_minilm,1.0,1.0,0.9312254242647038,1,Psicona_utica.pdf#6,0.644
+Q15,¿Quién acuñó el término psiconautas?,es,factual,short,e5_correct,0.5,1.0,0.9013526671502032,1,Psicona_utica.pdf#46,0.8435
+Q15,¿Quién acuñó el término psiconautas?,es,factual,short,e5_no_prefix,0.5,1.0,0.9013526671502032,1,Psicona_utica.pdf#46,0.848
+Q15,¿Quién acuñó el término psiconautas?,es,factual,short,e5_swapped,0.5,1.0,0.7756146853716528,1,Psicona_utica.pdf#46,0.8593
+Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,own_simcse,0.0,0.16666666666666666,0.23351499812420803,6,Neurociencia.pdf#28,0.9025
+Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,multilingual_minilm,0.6666666666666666,1.0,0.8587262601390819,1,Psicona_utica.pdf#18,0.8046
+Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,e5_correct,1.0,1.0,0.8884990574692628,1,Psicona_utica.pdf#18,0.8763
+Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,e5_no_prefix,1.0,1.0,0.8884990574692628,1,Psicona_utica.pdf#18,0.8844
+Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,long,e5_swapped,0.6666666666666666,1.0,0.8714509482376813,1,Psicona_utica.pdf#18,0.8764
+Q17,What spectral dimension value is proved?,en,factual,short,own_simcse,0.07692307692307693,0.5,0.209856768036136,2,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#75,0.8078
+Q17,What spectral dimension value is proved?,en,factual,short,multilingual_minilm,0.38461538461538464,1.0,0.7651167974311613,1,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#180,0.7639
+Q17,What spectral dimension value is proved?,en,factual,short,e5_correct,0.23076923076923078,0.5,0.48612569324155674,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#49,0.8638
+Q17,What spectral dimension value is proved?,en,factual,short,e5_no_prefix,0.23076923076923078,0.5,0.5073536064320159,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#49,0.8664
+Q17,What spectral dimension value is proved?,en,factual,short,e5_swapped,0.23076923076923078,0.5,0.44411008389431994,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#49,0.8703
+Q18,What is the spectral dimension ds for these kernels?,en,factual,long,own_simcse,0.2222222222222222,0.5,0.36822508127705406,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#45,0.8499
+Q18,What is the spectral dimension ds for these kernels?,en,factual,long,multilingual_minilm,0.3333333333333333,0.5,0.5394432855348192,2,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#43,0.7127
+Q18,What is the spectral dimension ds for these kernels?,en,factual,long,e5_correct,0.3333333333333333,1.0,0.6412850863068369,1,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#179,0.8836
+Q18,What is the spectral dimension ds for these kernels?,en,factual,long,e5_no_prefix,0.3333333333333333,1.0,0.5329674215008757,1,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#179,0.883
+Q18,What is the spectral dimension ds for these kernels?,en,factual,long,e5_swapped,0.3333333333333333,1.0,0.51777496094375,1,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#179,0.8717
+Q19,Why use Basu's density power divergence?,en,paraphrase,short,own_simcse,0.0,0.16666666666666666,0.14565592947533906,6,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#264,0.7564
+Q19,Why use Basu's density power divergence?,en,paraphrase,short,multilingual_minilm,0.2857142857142857,0.3333333333333333,0.29229083753764545,3,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#390,0.7777
+Q19,Why use Basu's density power divergence?,en,paraphrase,short,e5_correct,0.2857142857142857,1.0,0.668613056569021,1,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#2,0.8804
+Q19,Why use Basu's density power divergence?,en,paraphrase,short,e5_no_prefix,0.2857142857142857,1.0,0.5408380772019036,1,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#2,0.887
+Q19,Why use Basu's density power divergence?,en,paraphrase,short,e5_swapped,0.42857142857142855,1.0,0.5532764197461201,1,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#2,0.8734
+Q20,What robust parameter change test do the authors propose here?,en,factual,long,own_simcse,0.2,0.25,0.2317250472904247,4,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#292,0.8701
+Q20,What robust parameter change test do the authors propose here?,en,factual,long,multilingual_minilm,0.2,0.5,0.4206932583179972,2,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#292,0.7689
+Q20,What robust parameter change test do the authors propose here?,en,factual,long,e5_correct,0.3,1.0,0.5055309907753213,1,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#19,0.8973
+Q20,What robust parameter change test do the authors propose here?,en,factual,long,e5_no_prefix,0.3,1.0,0.5354339229509014,1,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#19,0.9032
+Q20,What robust parameter change test do the authors propose here?,en,factual,long,e5_swapped,0.2,0.5,0.38360831850754346,2,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#292,0.9054
