@@ -1,4 +1,3 @@
-cat > corpus/README.md <<'EOF'
 # Corpus
 
 The 10 PDF documents the system was evaluated on. Search, the benchmark (`evaluation/queries.csv`) and the agent
