@@ -1,0 +1,70 @@
+query: ¿Qué es la psiconáutica?
+model: e5_correct
+
+### NORMAL (no lifecycle filter)
+Limit  (cost=5637.61..5637.62 rows=5 width=72) (actual time=100.647..100.653 rows=5 loops=1)
+  Buffers: shared hit=1626
+  ->  Sort  (cost=5637.61..5645.58 rows=3189 width=72) (actual time=100.645..100.648 rows=5 loops=1)
+        Sort Key: ((e.embedding <=> '[<query vector>]'::vector))
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=1626
+        ->  Hash Join  (cost=308.05..5584.64 rows=3189 width=72) (actual time=27.136..99.523 rows=2970 loops=1)
+              Hash Cond: (c.document_id = d.id)
+              Buffers: shared hit=1623
+              ->  Hash Join  (cost=306.82..5547.58 rows=3189 width=2778) (actual time=27.098..82.263 rows=2970 loops=1)
+                    Hash Cond: (e.chunk_id = c.id)
+                    Buffers: shared hit=1622
+                    ->  Bitmap Heap Scan on chunk_embeddings e  (cost=133.00..5365.37 rows=3189 width=2762) (actual time=17.094..70.772 rows=2970 loops=1)
+                          Recheck Cond: ((model_key)::text = 'e5_correct'::text)
+                          Heap Blocks: exact=1488
+                          Buffers: shared hit=1515
+                          ->  Bitmap Index Scan on ix_embeddings_model_chunk  (cost=0.00..132.20 rows=3189 width=0) (actual time=16.564..16.564 rows=2970 loops=1)
+                                Index Cond: ((model_key)::text = 'e5_correct'::text)
+                                Buffers: shared hit=27
+                    ->  Hash  (cost=136.70..136.70 rows=2970 width=24) (actual time=9.962..9.963 rows=2970 loops=1)
+                          Buckets: 4096  Batches: 1  Memory Usage: 195kB
+                          Buffers: shared hit=107
+                          ->  Seq Scan on chunks c  (cost=0.00..136.70 rows=2970 width=24) (actual time=0.026..8.739 rows=2970 loops=1)
+                                Buffers: shared hit=107
+              ->  Hash  (cost=1.10..1.10 rows=10 width=64) (actual time=0.024..0.024 rows=10 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on documents d  (cost=0.00..1.10 rows=10 width=64) (actual time=0.007..0.008 rows=10 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=478
+Planning Time: 11.600 ms
+Execution Time: 100.971 ms
+avg wall time over 20 runs (incl. client round trip): 4.30 ms
+
+### ACTIVE-ONLY (what the app runs)
+Limit  (cost=5612.35..5612.36 rows=5 width=72) (actual time=21.042..21.046 rows=5 loops=1)
+  Buffers: shared hit=9018
+  ->  Sort  (cost=5612.35..5616.33 rows=1594 width=72) (actual time=21.042..21.044 rows=5 loops=1)
+        Sort Key: ((e.embedding <=> '[<query vector>]'::vector))
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=9018
+        ->  Nested Loop  (cost=1.47..5585.87 rows=1594 width=72) (actual time=0.023..20.499 rows=2970 loops=1)
+              Buffers: shared hit=9018
+              ->  Hash Join  (cost=1.19..148.99 rows=1485 width=56) (actual time=0.010..1.005 rows=2970 loops=1)
+                    Hash Cond: (c.document_id = d.id)
+                    Buffers: shared hit=108
+                    ->  Seq Scan on chunks c  (cost=0.00..136.70 rows=2970 width=24) (actual time=0.002..0.238 rows=2970 loops=1)
+                          Buffers: shared hit=107
+                    ->  Hash  (cost=1.12..1.12 rows=5 width=64) (actual time=0.005..0.006 rows=10 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on documents d  (cost=0.00..1.12 rows=5 width=64) (actual time=0.002..0.003 rows=10 loops=1)
+                                Filter: (active AND ((index_status)::text = 'COMPLETED'::text))
+                                Buffers: shared hit=1
+              ->  Index Scan using chunk_embeddings_chunk_id_model_key_key on chunk_embeddings e  (cost=0.29..3.65 rows=1 width=2762) (actual time=0.006..0.006 rows=1 loops=2970)
+                    Index Cond: ((chunk_id = c.id) AND ((model_key)::text = 'e5_correct'::text))
+                    Buffers: shared hit=8910
+Planning:
+  Buffers: shared hit=39
+Planning Time: 0.204 ms
+Execution Time: 21.070 ms
+avg wall time over 20 runs (incl. client round trip): 5.58 ms
+
+### storage
+{'documents': 10, 'chunks': 2970, 'vectors': 14850, 'vectors_this_model': 2970, 'embedding_table_size': '50 MB', 'embedding_table_bytes': 52838400}

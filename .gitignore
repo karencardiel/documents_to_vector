@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# Carpetas especificas del proyecto
+uploads/
+postgres_data/
+
+# Archivos temporales de benchmark y tests
+report_benchmarks/sample_test.png
+report_benchmarks/benchmark_results.txt
+benchmark_results.txt
+.pytest_cache/
+
+# Mac / OS
+.DS_Store
+
+# Secrets and local artifacts
+.env.*
+!.env.example
+*.bak
+.streamlit/secrets.toml
+hf_models/
+
+# Local runtime state & backups
+celerybeat-schedule*
+*.bak

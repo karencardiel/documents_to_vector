@@ -1,0 +1,156 @@
+name: u3t01_vscode
+
+services:
+  db:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-document_pipeline}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-document_pipeline}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    image: document-pipeline:latest
+    build: .
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - .:/app
+      - uploads_data:/app/uploads
+      - hf_models:/models
+    ports:
+      - "8001:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://user:password@db:5432/document_pipeline}
+      REDIS_BROKER_URL: ${REDIS_BROKER_URL:-redis://redis:6379/0}
+      REDIS_BACKEND_URL: ${REDIS_BACKEND_URL:-redis://redis:6379/1}
+      UPLOAD_DIR: /app/uploads
+      AUTO_CREATE_TABLES: "false"
+      OWN_EMBEDDING_MODEL: ${OWN_EMBEDDING_MODEL:-Perry-DLC/upy-u2t02-simcse}
+      SYMMETRIC_EMBEDDING_MODEL: ${SYMMETRIC_EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      ASYMMETRIC_EMBEDDING_MODEL: ${ASYMMETRIC_EMBEDDING_MODEL:-intfloat/multilingual-e5-base}
+      INDEX_EVAL_CONFIGS: ${INDEX_EVAL_CONFIGS:-true}
+      INDEX_MAX_ATTEMPTS: ${INDEX_MAX_ATTEMPTS:-3}
+      HF_HOME: /models
+      HF_TOKEN: ${HF_TOKEN:-}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.1}
+      AGENT_MAX_TOOL_CALLS: ${AGENT_MAX_TOOL_CALLS:-3}
+      AGENT_TOP_K: ${AGENT_TOP_K:-5}
+      OCR_LANG: ${OCR_LANG:-spa+eng}
+      OCR_DPI: ${OCR_DPI:-300}
+      OCR_MIN_PAGE_TEXT_CHARS: ${OCR_MIN_PAGE_TEXT_CHARS:-20}
+      TASK_MAX_RETRIES: ${TASK_MAX_RETRIES:-3}
+      STALE_PROCESSING_TIMEOUT_SECONDS: ${STALE_PROCESSING_TIMEOUT_SECONDS:-900}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    image: document-pipeline:latest
+    build: .
+    command: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=1
+    volumes:
+      - .:/app
+      - uploads_data:/app/uploads
+      - hf_models:/models
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://user:password@db:5432/document_pipeline}
+      REDIS_BROKER_URL: ${REDIS_BROKER_URL:-redis://redis:6379/0}
+      REDIS_BACKEND_URL: ${REDIS_BACKEND_URL:-redis://redis:6379/1}
+      UPLOAD_DIR: /app/uploads
+      OCR_LANG: ${OCR_LANG:-spa+eng}
+      OCR_DPI: ${OCR_DPI:-300}
+      OCR_MIN_PAGE_TEXT_CHARS: ${OCR_MIN_PAGE_TEXT_CHARS:-20}
+      TASK_MAX_RETRIES: ${TASK_MAX_RETRIES:-3}
+      STALE_PROCESSING_TIMEOUT_SECONDS: ${STALE_PROCESSING_TIMEOUT_SECONDS:-900}
+      OWN_EMBEDDING_MODEL: ${OWN_EMBEDDING_MODEL:-Perry-DLC/upy-u2t02-simcse}
+      SYMMETRIC_EMBEDDING_MODEL: ${SYMMETRIC_EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      ASYMMETRIC_EMBEDDING_MODEL: ${ASYMMETRIC_EMBEDDING_MODEL:-intfloat/multilingual-e5-base}
+      INDEX_EVAL_CONFIGS: ${INDEX_EVAL_CONFIGS:-true}
+      INDEX_MAX_ATTEMPTS: ${INDEX_MAX_ATTEMPTS:-3}
+      HF_HOME: /models
+      HF_TOKEN: ${HF_TOKEN:-}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  beat:
+    image: document-pipeline:latest
+    build: .
+    command: celery -A app.tasks.celery_app beat --loglevel=info
+    volumes:
+      - .:/app
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://user:password@db:5432/document_pipeline}
+      REDIS_BROKER_URL: ${REDIS_BROKER_URL:-redis://redis:6379/0}
+      REDIS_BACKEND_URL: ${REDIS_BACKEND_URL:-redis://redis:6379/1}
+      TASK_MAX_RETRIES: ${TASK_MAX_RETRIES:-3}
+      STALE_PROCESSING_TIMEOUT_SECONDS: ${STALE_PROCESSING_TIMEOUT_SECONDS:-900}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  flower:
+    image: document-pipeline:latest
+    build: .
+    command: celery -A app.tasks.celery_app flower --port=5555
+    ports:
+      - "5555:5555"
+    environment:
+      REDIS_BROKER_URL: ${REDIS_BROKER_URL:-redis://redis:6379/0}
+      REDIS_BACKEND_URL: ${REDIS_BACKEND_URL:-redis://redis:6379/1}
+      CELERY_BROKER_URL: ${REDIS_BROKER_URL:-redis://redis:6379/0}
+      CELERY_RESULT_BACKEND: ${REDIS_BACKEND_URL:-redis://redis:6379/1}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    environment:
+      API_BASE_URL: http://api:8000
+      STREAMLIT_THEME_PRIMARY_COLOR: "#768340"
+      STREAMLIT_THEME_BACKGROUND_COLOR: "#FFFFFF"
+      STREAMLIT_THEME_SECONDARY_BACKGROUND_COLOR: "#F6F3F8"
+      STREAMLIT_THEME_TEXT_COLOR: "#060409"
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  uploads_data:
+  hf_models:

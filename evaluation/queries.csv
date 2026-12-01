@@ -1,0 +1,21 @@
+﻿query_id,query,language,query_type,relevant_chunks
+Q01,convergence to unique optimal solution,en,factual,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#88:1;Algorithms_for_constrained_optimal_transport.pdf#214:1;Algorithms_for_constrained_optimal_transport.pdf#169:1;Algorithms_for_constrained_optimal_transport.pdf#96:1;Algorithms_for_constrained_optimal_transport.pdf#220:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#20:1;Algorithms_for_constrained_optimal_transport.pdf#41:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#79:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#89:1;Algorithms_for_constrained_optimal_transport.pdf#238:1;Algorithms_for_constrained_optimal_transport.pdf#29:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#21:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#163:1
+Q02,What is the process of optimally adapting source data for a target domain?,en,paraphrase,Algorithms_for_constrained_optimal_transport.pdf#17:1
+Q03,What is transport's global GDP contribution?,en,factual,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#22:1
+Q04,What emerging application trend do digital twins represent according to the text?,en,paraphrase,A_Scopus-Based_Scoping_Review_of_Semantic_Web_Technologies_for_Transport_Decarbonisation.pdf#436:1
+Q05,What is cloud computing,en,factual,Cloud_computing.pdf#149:1;Cloud_computing.pdf#266:1;Cloud_computing.pdf#204:2
+Q06,"What can be monitored, controlled, and reported to provide transparency for provider and consumer?",en,paraphrase,Cloud_computing.pdf#10:2;Cloud_computing.pdf#113:1;Cloud_computing.pdf#11:1
+Q07,Algoritmos Genéticos (AG),es,factual,Cromosoma__computacio_n_evolutiva_.pdf#20:1;Cromosoma__computacio_n_evolutiva_.pdf#77:1;Cromosoma__computacio_n_evolutiva_.pdf#0:2
+Q08,¿Qué limita una buena representación del dominio del problema para un cromosoma?,es,paraphrase,Cromosoma__computacio_n_evolutiva_.pdf#3:1
+Q09,algorithm used for searching vector data,en,factual,Hierarchical_navigable_small_world.pdf#2:2;Hierarchical_navigable_small_world.pdf#30:1;Hierarchical_navigable_small_world.pdf#23:1
+Q10,What do approximate nearest neighbor methods trade some exactness for?,en,paraphrase,Hierarchical_navigable_small_world.pdf#7:1
+Q11,¿Qué es la inteligencia artificial?,es,factual,Inteligencia_artificial.pdf#1:2;Inteligencia_artificial.pdf#29:2
+Q12,¿Qué tareas sintetiza y automatiza la inteligencia artificial según el texto?,es,paraphrase,Inteligencia_artificial.pdf#493:1
+Q13,espacio personal puede estudiarse,es,factual,Neurociencia.pdf#17:1
+Q14,¿Qué sistemas incluye el nivel más alto del sistema nervioso?,es,paraphrase,Neurociencia.pdf#2:1
+Q15,psiconautas ya que viajan,es,factual,Psicona_utica.pdf#46:1
+Q16,¿Por qué los lamas tibetanos podrían considerarse psiconautas?,es,paraphrase,Psicona_utica.pdf#19:1;Psicona_utica.pdf#18:2;Neurociencia.pdf#31:1
+Q17,spectral dimension ds value,en,factual,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#196:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#3:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#235:2
+Q18,What is the spectral dimension ds for these kernels?,en,paraphrase,Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#10:2;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#4:1;Spectral-Dimension_Obstructions_for_Operators_with_Superlinear_Counting_Laws.pdf#5:1
+Q19,density power divergence introduced by Basu,en,factual,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#404:1
+Q20,we propose a robust test for parameter change using a divergence based method,en,paraphrase,Test_for_parameter_change_in_the_presence_of_outliers-_the_density_power_divergence_based_approach.pdf#298:1

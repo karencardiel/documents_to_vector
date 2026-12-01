@@ -1,0 +1,17 @@
+.git
+.gitignore
+.dockerignore
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+tests/
+.env
+uploads/
+postgres_data/
+.DS_Store
